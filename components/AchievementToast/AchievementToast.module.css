@@ -6,6 +6,13 @@
   pointer-events: none;
 }
 
+/* on phones the bottom corner is where the form's Send button sits */
+@media (max-width: 40rem) {
+  .region {
+    inset: 1rem 1.5rem auto;
+  }
+}
+
 .toast {
   display: flex;
   flex-direction: column;

@@ -8,6 +8,12 @@
   border-top: 1px solid var(--void-border);
 }
 
+@media (max-width: 40rem) {
+  .section {
+    padding: 3rem 1.5rem;
+  }
+}
+
 .eyebrow {
   font-size: 0.875rem;
   color: var(--void-accent);

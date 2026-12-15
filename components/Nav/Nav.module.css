@@ -23,7 +23,8 @@
   color: var(--void-text-muted);
   font: inherit;
   font-size: 0.8125rem;
-  padding: 0.5rem 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
 }
 
 .paletteButton:hover {
@@ -31,21 +32,34 @@
   border-color: var(--void-accent);
 }
 
-.touchLabel {
+/* "Menu" is the default; the shortcut only shows where there's clearly a keyboard.
+   Width is checked too because some phones report a fine pointer. */
+.keyboardLabel {
   display: none;
 }
 
-@media (pointer: coarse) {
+@media (hover: hover) and (pointer: fine) and (min-width: 40.0625rem) {
   .keyboardLabel {
-    display: none;
-  }
-
-  .touchLabel {
     display: inline;
   }
 
+  .touchLabel {
+    display: none;
+  }
+
   .paletteButton {
-    min-height: 2.75rem;
-    padding: 0.5rem 1rem;
+    min-height: 0;
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    padding: 1rem 1.5rem;
+  }
+
+  .logo {
+    /* 44px tap target; the Menu button already makes the nav this tall */
+    padding: 0.625rem 0;
   }
 }

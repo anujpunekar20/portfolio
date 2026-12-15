@@ -5,6 +5,8 @@
 }
 
 html {
+  /* dark form controls and scrollbars, and tells phones not to apply their own dark mode */
+  color-scheme: dark;
   height: 100%;
   -webkit-font-smoothing: antialiased;
 }

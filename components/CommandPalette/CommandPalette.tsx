@@ -87,7 +87,8 @@ export function CommandPalette() {
     command.run();
   };
 
-  const handleInputKeyDown = (event: React.KeyboardEvent) => {
+  // on the dialog, not the input: the input is hidden on touch, which can still have a keyboard
+  const handleDialogKeyDown = (event: React.KeyboardEvent) => {
     if (matches.length === 0) return;
 
     switch (event.key) {
@@ -102,6 +103,8 @@ export function CommandPalette() {
         );
         break;
       case "Enter":
+        // Enter on the Close button should just close
+        if (event.target instanceof HTMLButtonElement) return;
         event.preventDefault();
         runCommand(matches[activeIndex]);
         break;
@@ -113,6 +116,7 @@ export function CommandPalette() {
       ref={dialogRef}
       className={styles.dialog}
       aria-label="Command palette"
+      onKeyDown={handleDialogKeyDown}
       // On close rather than open: the modal's backdrop would cover the toast.
       onClose={() => unlockAchievement("power-user")}
       onClick={(event) => {
@@ -120,6 +124,16 @@ export function CommandPalette() {
         if (event.target === dialogRef.current) dialogRef.current?.close();
       }}
     >
+      <div className={styles.touchHeader}>
+        Menu
+        <button
+          type="button"
+          className={styles.closeButton}
+          onClick={() => dialogRef.current?.close()}
+        >
+          Close
+        </button>
+      </div>
       <input
         className={styles.input}
         type="text"
@@ -135,7 +149,6 @@ export function CommandPalette() {
           setQuery(event.target.value);
           setActiveIndex(0);
         }}
-        onKeyDown={handleInputKeyDown}
       />
       <ul id="command-list" role="listbox" className={styles.list}>
         {matches.map((command, index) => (

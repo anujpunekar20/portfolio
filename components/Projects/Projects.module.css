@@ -95,6 +95,12 @@
 }
 
 @media (max-width: 40rem) {
+  .links a {
+    /* 44px tap target without making the row taller */
+    padding: 0.8125rem 0;
+    margin: -0.8125rem 0;
+  }
+
   .specRow {
     grid-template-columns: 1fr;
     gap: 0.5rem;

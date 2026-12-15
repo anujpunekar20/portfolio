@@ -68,3 +68,17 @@
     animation: none;
   }
 }
+
+@media (max-width: 40rem) {
+  /* iOS Safari zooms the page into any field under 16px. void-ui's styles outrank
+     a plain font-size here, so this changes the token they read. */
+  .form input,
+  .form textarea {
+    --void-font-size-label: 1rem;
+  }
+
+  .form input,
+  .form button {
+    min-height: 2.75rem;
+  }
+}

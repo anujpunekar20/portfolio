@@ -7,9 +7,15 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   font-size: 0.8125rem;
-  color: var(--void-text-disabled);
+  color: var(--void-text-muted);
 }
 
 .available {
   color: var(--void-accent);
+}
+
+@media (max-width: 40rem) {
+  .footer {
+    padding: 2rem 1.5rem;
+  }
 }

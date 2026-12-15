@@ -1,6 +1,6 @@
 .dialog {
   width: min(32rem, calc(100vw - 2rem));
-  margin: 15vh auto auto;
+  margin: auto;
   padding: 0;
   background: var(--void-bg-elevated);
   color: var(--void-text-primary);
@@ -54,7 +54,33 @@
   }
 }
 
+/* Touch gets a plain menu: a title and Close button, with no search box to pop the
+   on-screen keyboard open. The keyboard version is switched on at the end of this file. */
+.touchHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--void-border);
+  font-size: 0.875rem;
+}
+
+.closeButton {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--void-accent);
+  cursor: pointer;
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--void-accent);
+}
+
 .input {
+  display: none;
   width: 100%;
   padding: 1rem;
   background: transparent;
@@ -74,11 +100,14 @@
   list-style: none;
   margin: 0;
   padding: 0.5rem;
-  max-height: 18rem;
+  max-height: calc(100dvh - 7rem);
   overflow-y: auto;
 }
 
 .option {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
   padding: 0.625rem 0.75rem;
   font-size: 0.875rem;
   color: var(--void-text-muted);
@@ -99,12 +128,37 @@
 .empty {
   padding: 0.625rem 0.75rem;
   font-size: 0.875rem;
-  color: var(--void-text-disabled);
+  color: var(--void-text-muted);
 }
 
 .hint {
+  display: none;
   padding: 0.625rem 1rem;
   border-top: 1px solid var(--void-border);
   font-size: 0.75rem;
-  color: var(--void-text-disabled);
+  color: var(--void-text-muted);
+}
+
+/* Same test as the Nav's shortcut label. */
+@media (hover: hover) and (pointer: fine) and (min-width: 40.0625rem) {
+  .dialog {
+    margin: 15vh auto auto;
+  }
+
+  .touchHeader {
+    display: none;
+  }
+
+  .input,
+  .hint {
+    display: block;
+  }
+
+  .list {
+    max-height: 18rem;
+  }
+
+  .option {
+    min-height: 0;
+  }
 }
