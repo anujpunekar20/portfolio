@@ -24,7 +24,7 @@ export default function OpengraphImage() {
         Anuj Punekar
       </div>
       <div style={{ fontSize: 40, color: "#888888", marginTop: 16 }}>
-        Full-stack developer with a knack for video games.
+        Full-stack dev who owns the backend: Go and gRPC.
       </div>
     </div>,
     size,
