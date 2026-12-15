@@ -8,7 +8,6 @@ export const skillGroups = [
       "ConnectRPC",
       "Protocol Buffers",
       "REST APIs",
-      "GraphQL",
       "Node.js",
       "Express.js",
     ],
@@ -22,6 +21,7 @@ export const skillGroups = [
       "SvelteKit",
       "Vue",
       "React",
+      "Next.js",
       "Tailwind CSS",
       "StyleX",
     ],
@@ -30,7 +30,7 @@ export const skillGroups = [
     label: "Databases",
     items: ["PostgreSQL", "MySQL", "MongoDB", "Ent ORM", "SQLC"],
   },
-  { label: "Cloud", items: ["AWS", "GCP"] },
+  { label: "Cloud", items: ["AWS"] },
   {
     label: "Tools",
     items: [
@@ -40,96 +40,83 @@ export const skillGroups = [
       "Buf",
       "Typst",
       "Figma",
+      "Storybook",
       "Playwright",
     ],
   },
 ];
 
-export interface Job {
-  company: string;
-  role: string;
-  dates: string;
+export interface WorkProject {
+  name: string;
+  product: string;
   desc: string;
-  logo?: string;
+  isCurrent?: boolean;
   stack: string[];
-  projects: { name?: string; bullets: string[] }[];
+  bullets: string[];
 }
 
-export const experience: Job[] = [
+// Everything below was built at Codesmithdev; the employer header lives in Work.tsx.
+export const workProjects: WorkProject[] = [
   {
-    company: "Codesmithdev (MXA)",
-    role: "Associate Software Engineer",
-    dates: "Apr '26 — Present",
-    desc: "Building the RFQ module and equipment management tooling in Vue.js.",
-    logo: "/logos/codesmithdev.jpg",
-    stack: ["Vue", "Tailwind CSS"],
-    projects: [
-      {
-        name: "Mechanical X Advantage: HVAC services platform",
-        bullets: [
-          "Led the RFQ module: vendor invitation, an external review surface for vendors, and accept/reject flows with role-based views.",
-          "Built equipment management: a categorized form with inline validation, equipment ID tracking, and a paginated asset list.",
-        ],
-      },
+    name: "Mechanical X Advantage",
+    product: "HVAC services platform",
+    desc: "Leading the RFQ module and building equipment management in Vue.",
+    isCurrent: true,
+    stack: ["Vue", "JavaScript", "Tailwind CSS"],
+    bullets: [
+      "Led development of the RFQ module: vendor invites, an external review page for vendors, and accept/reject flows with separate views per role.",
+      "Built the equipment management section, with a categorized form, inline validation, ID tracking and pagination.",
+      "Added search suggestions while typing across list views, with debounced requests and matched-field labels.",
     ],
   },
   {
-    company: "Wauld",
-    role: "Associate Software Engineer",
-    dates: "Jul '25 — Apr '26",
-    desc: "Owned the Go credential API — 10,000+ credentials issued, 450+ users on the platform.",
-    logo: "/logos/wauld.jpg",
-    stack: ["Golang", "ConnectRPC", "Ent ORM", "PostgreSQL", "SvelteKit"],
-    projects: [
-      {
-        bullets: [
-          "Owned the credential lifecycle API in Go (issuance, revocation, expiry, downloads) serving 10,000+ credentials across 450+ users with role-based access.",
-          "Built the image-attribute feature end-to-end: data model, API contracts, a draft/publish flow, and the Svelte designer UI.",
-          "Shipped bulk credential operations (send, void, download, reporting) with async email notifications.",
-          "Added a credential-expiry notification pipeline with graduated alerts and a background migration worker.",
-          "Delivered the credential change-request flow: recipient submission UI, publish-only gating, admin alerts, and re-issuance.",
-        ],
-      },
+    name: "Wauld",
+    product: "Digital credential platform",
+    desc: "Owned the Go credential API: 10,000+ credentials issued for 450+ users.",
+    stack: [
+      "Golang",
+      "ConnectRPC",
+      "Ent ORM",
+      "PostgreSQL",
+      "SvelteKit",
+      "TypeScript",
+    ],
+    bullets: [
+      "Developed and owned the credential lifecycle API in Go (issuance, revocation, expiry and downloads), with role-based access control on each operation.",
+      "Owned the image-attribute feature end to end: the data model, API contracts, a two-phase draft/publish flow and the Svelte designer UI.",
+      "Engineered bulk send, void and download, with async processing and an email when each job finishes.",
+      "Built credential-expiry emails at 30, 7 and 1 day before expiry, and wrote Go unit and integration tests for access rules, services and email workers.",
+      "Fixed an urgent production auth gap that let unverified recipients reach the dashboard.",
     ],
   },
   {
-    company: "Codesmithdev (ALTA / Edopia)",
-    role: "Associate Software Engineer",
-    dates: "Dec '24 — Jul '25",
-    desc: "Built the Svelte intake wizard and Avatar Studio.",
-    logo: "/logos/codesmithdev.jpg",
-    stack: ["Golang", "Svelte", "TypeScript", "PostgreSQL", "Typst"],
-    projects: [
-      {
-        name: "ALTA: language assessment platform",
-        bullets: [
-          "Architected a branching multi-step intake wizard that adapts by department and role to recommend an assessment and quote pricing, integrated with HubSpot.",
-          "Enforced field-level and cross-field validation with step-progress persistence to cut drop-off.",
-        ],
-      },
-      {
-        name: "Edopia: AI-powered learning platform",
-        bullets: [
-          "Shipped the Avatar Studio: a Go service layer and a gamified Svelte UI with five progression levels and a live layered preview.",
-          "Built a Typst PDF pipeline that emails formatted documents, plus four student lifecycle notifications.",
-        ],
-      },
+    name: "Edopia",
+    product: "AI-powered learning platform",
+    desc: "Shipped the Avatar Studio, from the Go service to the Svelte UI.",
+    stack: ["Golang", "SvelteKit", "TypeScript", "PostgreSQL", "Typst"],
+    bullets: [
+      "Designed and shipped the Avatar Studio: a Go service layer and a gamified Svelte UI with five progression levels and a live layered preview.",
+      "Built a Typst PDF pipeline that emails formatted documents, plus Go workers and templates for seven student emails.",
     ],
   },
   {
-    company: "Appointy",
-    role: "Software Engineer Intern",
-    dates: "May '24 — Jul '24",
-    desc: "Shipped Go REST/gRPC APIs and GraphQL endpoints.",
-    logo: "/logos/appointy.png",
-    stack: ["Golang", "gRPC", "GraphQL"],
-    projects: [
-      {
-        bullets: [
-          "Built REST APIs in Go with a REST-to-gRPC adapter over internal services, and integrated GraphQL via Jaal.",
-          "Wrote error-normalization middleware mapping gRPC status codes to consistent HTTP payloads with request-scoped logging.",
-        ],
-      },
+    name: "ALTA",
+    product: "Language assessment platform",
+    desc: "Built steps of the assessment intake wizard and reviewed 40 teammate PRs.",
+    stack: ["Svelte", "TypeScript", "StyleX"],
+    bullets: [
+      "Built the contact, address and test-preference steps and the industry-specific pages (medical, education, Seal of Biliteracy).",
+      "Made the form responsive across mobile and desktop, with tooltips and aria-labels.",
+      "Reviewed 40 teammate PRs for Figma spacing, design tokens and simpler control flow.",
+    ],
+  },
+  {
+    name: "Royalflush",
+    product: "Field-service platform",
+    desc: "Shipped features and fixes in the admin app and customer portal.",
+    stack: ["Vue", "Nuxt", "Pinia", "TypeScript"],
+    bullets: [
+      "Built technician selection review and multi-apprentice assignment in the Vue admin app, and fixed invoice and estimate PDFs in the Nuxt customer portal.",
     ],
   },
 ];
@@ -138,19 +125,30 @@ export interface Project {
   name: string;
   desc: string;
   tags: string[];
-  github: string;
+  github?: string;
   image?: string;
   live?: string;
 }
 
 export const projects: Project[] = [
   {
+    name: "Carrier",
+    desc: "A job search app that collects tech openings from 10 sources in one place, with filters and tracking for each application from saved to offer. Go scrapers refresh the listings and remove stale ones.",
+    tags: ["Golang", "Ent ORM", "PostgreSQL", "SvelteKit", "Docker"],
+    github: "https://github.com/anujpunekar20/carrier",
+  },
+  {
     name: "void-ui",
-    desc: "A dark-first React component library with a sharp, brutalist look — no rounded corners, no shadows, one accent color.",
-    tags: ["React", "TypeScript", "StyleX"],
+    desc: "A dark-first React component library, published to npm and used to build this site. 12 components with square corners, hard offset shadows and one accent color you can override at runtime.",
+    tags: ["React", "TypeScript", "StyleX", "Storybook"],
     github: "https://github.com/anujpunekar20/void-ui",
     image: "/screenshots/void-ui.png",
-    live: "https://anujpunekar20.github.io/void-ui/",
+    live: "https://void-ui-delta.vercel.app",
+  },
+  {
+    name: "Anwaya",
+    desc: "In development: a mental health platform where people will be able to find and book therapists and quickly reach crisis helplines. So far it has a Go API with Google sign-in and separate access for clients, therapists and admins.",
+    tags: ["Golang", "PostgreSQL", "SQLC", "SvelteKit", "Docker"],
   },
   {
     name: "Dubbit",

@@ -135,6 +135,13 @@ export function Hero() {
                 issued, <span className={styles.lit}>450+</span> users
               </dd>
             </div>
+            <div className={styles.statRow}>
+              <dt>STATUS</dt>
+              <dd>
+                Open to work, from{" "}
+                <span className={styles.lit}>15&nbsp;Feb&nbsp;2027</span>
+              </dd>
+            </div>
           </dl>
         </div>
         <div className={styles.actions}>
