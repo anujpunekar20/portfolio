@@ -11,7 +11,8 @@ export function Nav() {
   // navigator isn't available during SSR, so server and first client render use the Ctrl label
   const isMac = useSyncExternalStore(
     noopSubscribe,
-    () => /Mac/.test(navigator.userAgent),
+    // not /Mac/: iPhones say "like Mac OS X"
+    () => /Macintosh/.test(navigator.userAgent),
     () => false,
   );
 

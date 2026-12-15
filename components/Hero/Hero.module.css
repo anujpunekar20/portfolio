@@ -27,7 +27,7 @@
   gap: 1.5rem;
   /* base gap (1rem) + delta: a beat of space between the tagline and the card */
   margin-top: 1rem;
-  animation: powerOn 180ms steps(3) 530ms both;
+  animation: powerOn 180ms steps(3) 530ms backwards;
 }
 
 .photo {
@@ -38,9 +38,9 @@
   object-position: 50% 20%;
   border: 1px solid var(--void-border);
   box-shadow: 4px 4px 0 0 var(--void-accent);
-  animation:
-    powerOn 180ms steps(3) 480ms both,
-    lightOn 120ms steps(2) 700ms both;
+  /* no fade of its own: .player already fades it in, and two stacked opacity animations
+     can leave the photo dim in iOS Safari */
+  animation: lightOn 120ms steps(2) 700ms backwards;
 }
 
 /* Power-on sequence: the eyebrow types out, the copy lights up in steps,
@@ -63,7 +63,7 @@
   margin: 0.5rem 0 0;
   font-weight: 700;
   text-transform: uppercase;
-  animation: powerOn 180ms steps(3) 440ms both;
+  animation: powerOn 180ms steps(3) 440ms backwards;
 }
 
 .heading span {
@@ -107,7 +107,7 @@
   max-width: 40rem;
   /* base gap (1rem) covers heading->tagline's 16px; this delta brings it to the spec's 20px */
   margin-top: 0.25rem;
-  animation: powerOn 180ms steps(3) 500ms both;
+  animation: powerOn 180ms steps(3) 500ms backwards;
   /* the typed line sits on an invisible copy of the longest tagline, so the height never changes */
   display: grid;
   cursor: default;
@@ -160,7 +160,7 @@
   flex-wrap: wrap;
   /* base gap (1rem) covers tagline->actions' 16px; this delta brings it to the spec's 36px */
   margin-top: 1.25rem;
-  animation: powerOn 180ms steps(3) 560ms both;
+  animation: powerOn 180ms steps(3) 560ms backwards;
 }
 
 @keyframes typeOn {
@@ -197,12 +197,32 @@
 
 @media (max-width: 40rem) {
   .hero {
-    padding: 2rem 3rem;
+    padding: 1.5rem;
+  }
+
+  .tagline {
+    font-size: 1rem;
+  }
+
+  /* side by side under the tagline, so they're on screen before any scrolling */
+  .actions {
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .actions a {
+    /* void-ui's Button reads its size from these tokens */
+    --void-font-size-body: 0.875rem;
+    --void-space-lg: 0.75rem;
+    flex: 1;
+    min-height: 2.75rem;
   }
 
   .player {
     grid-template-columns: 5rem 1fr;
     gap: 1rem;
+    /* after the buttons; nothing in the card takes focus, so tab order still matches */
+    order: 1;
   }
 
   .photo {
@@ -214,5 +234,9 @@
     grid-template-columns: 1fr;
     gap: 0.25rem;
     padding: 0.5rem 0;
+  }
+
+  .statRow dd {
+    font-size: 0.875rem;
   }
 }
