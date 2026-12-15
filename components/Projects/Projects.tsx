@@ -9,7 +9,7 @@ import styles from "./Projects.module.css";
 export function Projects() {
   return (
     <section id="projects" className={sectionStyles.section}>
-      <div className={sectionStyles.eyebrow}>03 / PROJECTS</div>
+      <div className={sectionStyles.eyebrow}>02 / PROJECTS</div>
       <h2 className={sectionStyles.heading}>Projects</h2>
       <div className={styles.list}>
         {projects.map((project, i) => (
