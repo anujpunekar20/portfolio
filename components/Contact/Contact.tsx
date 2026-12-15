@@ -44,8 +44,8 @@ export function Contact() {
       <div className={sectionStyles.eyebrow}>04 / CONTACT</div>
       <h2 className={sectionStyles.heading}>Let&apos;s build something.</h2>
       <p className={styles.intro}>
-        Open to full-time roles and interesting freelance work. Reach out any of
-        these ways.
+        Open to full-time roles from 15 Feb 2027, and interesting freelance
+        work. Reach out any of these ways.
       </p>
       <div className={styles.actions}>
         <Tooltip

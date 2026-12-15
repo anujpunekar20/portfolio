@@ -121,6 +121,13 @@ export function Hero() {
           />
           <dl className={styles.stats}>
             <div className={styles.statRow}>
+              <dt>STATUS</dt>
+              <dd>
+                Open to work, from{" "}
+                <span className={styles.lit}>15&nbsp;Feb&nbsp;2027</span>
+              </dd>
+            </div>
+            <div className={styles.statRow}>
               <dt>CLASS</dt>
               <dd>Full-stack, backend-first</dd>
             </div>

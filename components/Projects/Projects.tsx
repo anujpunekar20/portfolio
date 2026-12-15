@@ -39,29 +39,31 @@ export function Projects() {
                   ))}
                 </dd>
               </div>
-              <div className={styles.specRow}>
-                <dt>Links</dt>
-                <dd className={styles.links}>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener"
-                    aria-label={`${project.name} source on GitHub`}
-                  >
-                    Source <span aria-hidden>↗</span>
-                  </a>
-                  {project.live && (
+              {project.github && (
+                <div className={styles.specRow}>
+                  <dt>Links</dt>
+                  <dd className={styles.links}>
                     <a
-                      href={project.live}
+                      href={project.github}
                       target="_blank"
                       rel="noopener"
-                      aria-label={`${project.name} live demo`}
+                      aria-label={`${project.name} source on GitHub`}
                     >
-                      Live <span aria-hidden>↗</span>
+                      Source <span aria-hidden>↗</span>
                     </a>
-                  )}
-                </dd>
-              </div>
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label={`${project.name} live demo`}
+                      >
+                        Live <span aria-hidden>↗</span>
+                      </a>
+                    )}
+                  </dd>
+                </div>
+              )}
             </dl>
           </article>
         ))}
