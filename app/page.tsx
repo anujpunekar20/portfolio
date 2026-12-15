@@ -21,9 +21,9 @@ export default function Home() {
       <AchievementToast />
       <div className={styles.scrollArea}>
         <Hero />
-        <About />
         <Work />
         <Projects />
+        <About />
         <Contact />
         <Footer />
       </div>

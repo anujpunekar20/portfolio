@@ -7,9 +7,9 @@ import { scrollToId } from "@/lib/scroll";
 import styles from "./CommandPalette.module.css";
 
 const commands = [
-  { label: "Go to About", run: () => scrollToId("about") },
   { label: "Go to Work", run: () => scrollToId("work") },
   { label: "Go to Projects", run: () => scrollToId("projects") },
+  { label: "Go to About", run: () => scrollToId("about") },
   { label: "Go to Contact", run: () => scrollToId("contact") },
   { label: "Go to top", run: () => scrollToId("home") },
   {

@@ -10,7 +10,7 @@ import styles from "./Work.module.css";
 export function Work() {
   return (
     <section id="work" className={sectionStyles.section}>
-      <div className={sectionStyles.eyebrow}>02 / WORK</div>
+      <div className={sectionStyles.eyebrow}>01 / WORK</div>
       <h2 className={sectionStyles.heading}>Experience</h2>
       <p className={styles.summary}>
         Full-stack developer with 2 years at Codesmithdev, working across five

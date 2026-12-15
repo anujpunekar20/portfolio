@@ -1,4 +1,4 @@
-export type SectionId = "home" | "about" | "work" | "projects" | "contact";
+export type SectionId = "home" | "work" | "projects" | "about" | "contact";
 
 export function scrollToId(id: SectionId) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
