@@ -5,9 +5,11 @@ import { HeadingWaveTrigger } from "@/components/HeadingWaveTrigger/HeadingWaveT
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Without this, Vercel picks one of the project's domains for og:image, and it picked a dead one.
+  metadataBase: new URL("https://www.anujpunekar.com"),
   title: "Anuj Punekar — Portfolio",
   description:
-    "Full-stack developer portfolio — work, projects, and a bit of Tetris.",
+    "Full-stack developer who owns the backend: Go and gRPC APIs in production, with Vue, Svelte and React on the front.",
   icons: { icon: "/favicon.svg" },
 };
 
